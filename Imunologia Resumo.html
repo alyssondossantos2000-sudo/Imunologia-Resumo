@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imunologia — Resumo Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0d0f14;
+    --surface:   #151820;
+    --border:    #1e2330;
+    --accent-t:  #4fc3f7; /* T-cell azul */
+    --accent-b:  #a78bfa; /* B-cell violeta */
+    --accent-g:  #34d399; /* defesas verde */
+    --accent-o:  #fb923c; /* hipersensibilidade laranja */
+    --accent-r:  #f87171; /* rejeição vermelho */
+    --accent-y:  #fbbf24; /* especial amarelo */
+    --text:      #e2e8f0;
+    --muted:     #64748b;
+    --th1:       #38bdf8;
+    --th2:       #f472b6;
+    --th17:      #a3e635;
+    --tfh:       #c084fc;
+    --treg:      #2dd4bf;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(79,195,247,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(167,139,250,0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-cell {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: 0.85; }
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    background: linear-gradient(135deg, var(--accent-t) 0%, var(--accent-b) 50%, var(--accent-g) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    max-width: 700px;
+  }
+  .hero-index a {
+    text-decoration: none;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .hero-index a:hover { border-color: var(--accent-t); color: var(--accent-t); }
+
+  /* ── LAYOUT ── */
+  .wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── CHAPTER ── */
+  .chapter {
+    padding: 5rem 0 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .chapter-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .chapter-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+
+  /* ── CARD GRID ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 14px 14px 0 0;
+    background: var(--stripe, var(--accent-t));
+  }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+    color: var(--stripe, var(--accent-t));
+  }
+  .card p, .card li { font-size: 0.88rem; color: #94a3b8; line-height: 1.65; }
+  .card ul { padding-left: 1.1rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ── INLINE HIGHLIGHT ── */
+  .hl { font-weight: 600; color: var(--text); }
+  .tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin: 0 2px;
+  }
+  .tag-blue  { background: rgba(79,195,247,0.15); color: var(--accent-t); }
+  .tag-pink  { background: rgba(244,114,182,0.15); color: var(--th2); }
+  .tag-green { background: rgba(52,211,153,0.15); color: var(--accent-g); }
+  .tag-lime  { background: rgba(163,230,53,0.15);  color: var(--th17); }
+  .tag-purple{ background: rgba(192,132,252,0.15); color: var(--tfh); }
+  .tag-teal  { background: rgba(45,212,180,0.15);  color: var(--treg); }
+  .tag-red   { background: rgba(248,113,113,0.15); color: var(--accent-r); }
+  .tag-orange{ background: rgba(251,146,60,0.15);  color: var(--accent-o); }
+  .tag-yellow{ background: rgba(251,191,36,0.15);  color: var(--accent-y); }
+
+  /* ── BIG CELL ── */
+  .cell-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2rem;
+    margin: 2rem 0;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+  .cell-icon { font-size: 3rem; flex-shrink: 0; }
+  .cell-content h2 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .cell-content p { font-size: 0.9rem; color: #94a3b8; }
+
+  /* ── FLOW ── */
+  .flow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
+  .flow-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.85rem;
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    font-size: 1.2rem;
+    color: var(--muted);
+    align-self: center;
+  }
+  .flow-item strong { display: block; font-size: 0.95rem; color: var(--text); margin-bottom: 0.2rem; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th {
+    background: var(--surface);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    color: #94a3b8;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.015); }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    border-left: 3px solid var(--accent-o);
+    background: rgba(251,146,60,0.07);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.4rem;
+    margin: 1.2rem 0;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+  .alert strong { color: var(--accent-o); }
+
+  .alert-red   { border-color: var(--accent-r); background: rgba(248,113,113,0.07); }
+  .alert-red strong { color: var(--accent-r); }
+  .alert-green { border-color: var(--accent-g); background: rgba(52,211,153,0.07); }
+  .alert-green strong { color: var(--accent-g); }
+  .alert-blue  { border-color: var(--accent-t); background: rgba(79,195,247,0.07); }
+  .alert-blue strong { color: var(--accent-t); }
+
+  /* ── DEFINITION LIST ── */
+  .defs { display: grid; gap: 0.7rem; margin: 1rem 0; }
+  .def {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .def-term { font-weight: 600; color: var(--accent-y); font-size: 0.87rem; }
+  .def-desc { font-size: 0.87rem; color: #94a3b8; }
+
+  /* ── HYPERSENSITIVITY ── */
+  .hs-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem;
+    margin: 1.2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hs-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--hs-color, var(--accent-o));
+  }
+  .hs-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--hs-color, var(--accent-o));
+    margin-bottom: 0.3rem;
+  }
+  .hs-badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    background: rgba(255,255,255,0.06);
+    color: var(--hs-color, var(--accent-o));
+    border: 1px solid currentColor;
+  }
+  .hs-card p, .hs-card li { font-size: 0.87rem; color: #94a3b8; line-height: 1.7; }
+  .hs-card ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+  .hs-card li { margin-bottom: 0.3rem; }
+
+  /* ── SECTION DIVIDER ── */
+  .divider {
+    width: 60px;
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent-t), var(--accent-b));
+    margin: 2rem 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+
+  @media (max-width: 600px) {
+    .def { grid-template-columns: 1fr; gap: 0.3rem; }
+    .cell-hero { flex-direction: column; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); align-self: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-cell">🧬</div>
+  <h1>Imunologia</h1>
+  <p>Resumo completo e organizado — Diferenciação linfocitária, defesas, transplantes, hipersensibilidades e muito mais.</p>
+  <nav class="hero-index">
+    <a href="#linfT">Linfócito T</a>
+    <a href="#subtipos">Subtipos TH</a>
+    <a href="#tolerancia">Tolerância</a>
+    <a href="#linfB">Linfócito B</a>
+    <a href="#defesas">Defesas</a>
+    <a href="#transplantes">Transplantes</a>
+    <a href="#definicoes">Definições</a>
+    <a href="#tecidos">Tecidos</a>
+    <a href="#privilegio">Privilégio Imunitário</a>
+    <a href="#hipersens">Hipersensibilidades</a>
+  </nav>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CAP 1 — DIFERENCIAÇÃO DO LINFÓCITO T
+════════════════════════════════════════════ -->
+<div class="wrapper">
+
+  <section class="chapter" id="linfT">
+    <p class="chapter-label">Capítulo 01</p>
+    <h2 class="chapter-title" style="color: var(--accent-t);">Diferenciação do Linfócito T</h2>
+    <p>O linfócito T possui duas grandes variações principais, cada uma com papel imunológico distinto:</p>
+
+    <div class="grid-2" style="margin-top:1.5rem;">
+      <div class="card" style="--stripe: var(--accent-t);">
+        <h3>Linfócito T CD4+</h3>
+        <p>Sofre <span class="hl">maturação</span> e amadurecimento, dando origem a cinco subpopulações especializadas: <span class="tag tag-blue">TH1</span> <span class="tag tag-pink">TH2</span> <span class="tag tag-lime">TH17</span> <span class="tag tag-purple">TFH</span> <span class="tag tag-teal">TReg</span>. Cada subtipo possui funções, moléculas efetoras e efeitos deletérios próprios.</p>
+      </div>
+      <div class="card" style="--stripe: var(--accent-b);">
+        <h3>Linfócito T CD8+</h3>
+        <p>Possui uma única via de diferenciação: origina o <span class="hl">Linfócito T Citolítico (LTCTL)</span>, também chamado de citotóxico. É a principal célula efetora contra células infectadas por vírus e tumores.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SUBTIPOS TH ═══════════════ -->
+  <section class="chapter" id="subtipos">
+    <p class="chapter-label">Capítulo 02</p>
+    <h2 class="chapter-title" style="color: var(--th1);">Subtipos do Linfócito T CD4+</h2>
+    <div class="divider"></div>
+
+    <!-- TH1 -->
+    <div class="cell-hero">
+      <div class="cell-icon">🔵</div>
+      <div class="cell-content">
+        <h2 style="color: var(--th1);">Linfócito TH1</h2>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Especialidade:</strong> combate a <span class="hl">microorganismos INTRAcelulares</span> — bactérias, vírus, fungos que vivem dentro das células.</p>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Principal molécula produzida:</strong> <span class="tag tag-blue">IFN-γ (Interferon Gama)</span> — estimula macrófagos pela <span class="hl">Via Clássica (V.C.)</span>.</p>
+        <p>⚠️ <strong style="color:var(--accent-r);">Efeito deletério:</strong> lesão tisular. Quando hiperestimulado, causa destruição do próprio tecido — característica básica do macrófago ativado de forma excessiva.</p>
+      </div>
+    </div>
+
+    <!-- TH2 -->
+    <div class="cell-hero" style="margin-top:1rem;">
+      <div class="cell-icon">🩷</div>
+      <div class="cell-content">
+        <h2 style="color: var(--th2);">Linfócito TH2</h2>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Especialidade:</strong> ação contra <span class="hl">parasitas e helmintos</span>.</p>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Interleucinas produzidas:</strong> <span class="tag tag-pink">IL-4</span> <span class="tag tag-pink">IL-5</span> <span class="tag tag-pink">IL-13</span></p>
+        <ul style="color:#94a3b8; font-size:0.88rem; padding-left:1.2rem; margin-bottom:0.8rem;">
+          <li>Ativam <span class="hl">eosinófilos</span> e <span class="hl">mastócitos</span></li>
+          <li>Ativam macrófagos pela <span class="hl">Via Alternativa</span> (jamais pela via clássica!)</li>
+          <li>Estimulam o <span class="hl">peristaltismo</span> intestinal</li>
+        </ul>
+        <p>⚠️ <strong style="color:var(--accent-r);">Efeito deletério:</strong> reações alérgicas.</p>
+      </div>
+    </div>
+
+    <!-- TH17 -->
+    <div class="cell-hero" style="margin-top:1rem;">
+      <div class="cell-icon">🟢</div>
+      <div class="cell-content">
+        <h2 style="color: var(--th17);">Linfócito TH17</h2>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Parceria essencial:</strong> trabalha sempre em conjunto com o <span class="hl">TH1</span> — lembrar que ambos atuam em dupla!</p>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Especialidade:</strong> combate a <span class="hl">fungos</span> e <span class="hl">microorganismos EXTRAcelulares</span>. Também atua na imunidade de barreiras.</p>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Moléculas produzidas:</strong> <span class="tag tag-lime">IL-17</span> <span class="tag tag-lime">IL-22</span> — recrutam <span class="hl">neutrófilos</span> e <span class="hl">monócitos</span>.</p>
+        <p>⚠️ <strong style="color:var(--accent-r);">Efeito deletério:</strong> inflamações. Inicialmente necessárias para recrutar células de defesa, porém se o processo inflamatório se mantiver, causa dano ao organismo.</p>
+      </div>
+    </div>
+
+    <!-- TFH -->
+    <div class="cell-hero" style="margin-top:1rem;">
+      <div class="cell-icon">🟣</div>
+      <div class="cell-content">
+        <h2 style="color: var(--tfh);">Linfócito T Folicular Humano (LTFH)</h2>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Função principal:</strong> ajuda a <span class="hl">determinar o tipo de anticorpo</span> que será produzido.</p>
+        <div class="grid-2" style="margin-top:0.6rem;">
+          <div class="card" style="--stripe: var(--th1); padding:1rem;">
+            <h3 style="font-size:0.9rem;">Estimulado pelo TH1</h3>
+            <p>Anticorpo produzido: <span class="tag tag-blue">IgG</span></p>
+          </div>
+          <div class="card" style="--stripe: var(--th2); padding:1rem;">
+            <h3 style="font-size:0.9rem; color:var(--th2);">Estimulado pelo TH2</h3>
+            <p>Anticorpo produzido: <span class="tag tag-pink">IgE</span></p>
+          </div>
+        </div>
+        <div class="alert alert-blue" style="margin-top:0.8rem;">
+          <strong>⚠️ Atenção:</strong> O TH17 <u>não</u> realiza esses estímulos no LTFH.
+        </div>
+      </div>
+    </div>
+
+    <!-- TReg -->
+    <div class="cell-hero" style="margin-top:1rem;">
+      <div class="cell-icon">🩵</div>
+      <div class="cell-content">
+        <h2 style="color: var(--treg);">Linfócito T Regulador (LTreg)</h2>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Função:</strong> <span class="hl">regular a resposta imunológica</span> para evitar exageros do sistema imune.</p>
+        <p style="margin-bottom:0.8rem;"><strong style="color:var(--text);">Proteína determinante da diferenciação:</strong> <span class="tag tag-teal">FOXP3</span></p>
+        <p style="margin-bottom:0.6rem;"><strong style="color:var(--text);">Duas origens possíveis:</strong></p>
+        <ul style="color:#94a3b8; font-size:0.88rem; padding-left:1.2rem;">
+          <li><span class="hl">LTtreg</span> — vindos do <span class="hl">timo</span></li>
+          <li><span class="hl">LTpreg</span> — vindos dos <span class="hl">linfonodos</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TOLERÂNCIA ═══════════════ -->
+  <section class="chapter" id="tolerancia">
+    <p class="chapter-label">Capítulo 03</p>
+    <h2 class="chapter-title" style="color: var(--accent-g);">Tolerância Imunológica e Seleção Negativa</h2>
+    <div class="divider"></div>
+
+    <div class="alert alert-green">
+      <strong>Objetivo da seleção negativa:</strong> evitar doenças autoimunes eliminando linfócitos que reconheceriam antígenos próprios do organismo.
+    </div>
+
+    <p style="margin:1rem 0; font-size:0.92rem; color:#94a3b8;">A tolerância imunológica se divide em dois grandes tipos:</p>
+
+    <div class="grid-2">
+      <div class="card" style="--stripe: var(--accent-g);">
+        <h3>Tolerância Central</h3>
+        <ul>
+          <li>Linfócito T → ocorre no <span class="hl">timo</span></li>
+          <li>Linfócito B → ocorre na <span class="hl">medula óssea</span></li>
+        </ul>
+      </div>
+      <div class="card" style="--stripe: var(--accent-y);">
+        <h3>Tolerância Periférica</h3>
+        <ul>
+          <li>Ocorre nos <span class="hl">linfonodos</span></li>
+          <li>Possui múltiplos mecanismos (anergia, supressão, eliminação)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tolerância Central T -->
+    <h3 style="font-family:'Syne',sans-serif; font-size:1.1rem; margin:2rem 0 0.8rem; color: var(--accent-g);">Tolerância Central do Linfócito T (no Timo)</h3>
+    <p style="font-size:0.9rem; color:#94a3b8; margin-bottom:0.8rem;">As células participantes são as <span class="hl">MTECs (Células Epiteliais Medulares Tímicas)</span> em conjunto com a proteína <span class="tag tag-green">AIRE</span>.</p>
+
+    <div class="flow">
+      <div class="flow-item"><strong>MTEC + AIRE</strong>apresenta antígenos próprios ao linfócito T</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item"><strong>Linfócito T</strong>NÃO deve capturar o antígeno próprio</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item"><strong>Se capturar</strong>significa que ataca o próprio corpo</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item" style="border-color: var(--accent-r); color: var(--accent-r);"><strong>Apoptose</strong>única opção — eliminação da célula autorreativa</div>
+    </div>
+
+    <!-- Tolerância Periférica -->
+    <h3 style="font-family:'Syne',sans-serif; font-size:1.1rem; margin:2rem 0 0.8rem; color: var(--accent-y);">Tolerância Periférica (nos Linfonodos)</h3>
+    <p style="font-size:0.9rem; color:#94a3b8; margin-bottom:1rem;">Três mecanismos principais:</p>
+
+    <div class="grid-3">
+      <div class="card" style="--stripe: var(--accent-t);">
+        <h3>1. Anergia</h3>
+        <p>Célula dendrítica apresenta antígeno via <span class="hl">MHC II</span> ao linfócito T (reconhecido pelo <span class="hl">TCR</span>). A célula dendrítica deve enviar co-estimuladores <span class="tag tag-blue">B7-1</span> e <span class="tag tag-blue">B7-2</span>. Se um co-estimulador <strong>estiver ausente</strong>, o linfócito T fica <span class="hl">anérgico</span> (sem atividade).</p>
+      </div>
+      <div class="card" style="--stripe: var(--tfh);">
+        <h3>2. Supressão</h3>
+        <p>A apresentação ocorre normalmente, porém na hora do segundo co-estimulador o <span class="hl">LTreg</span>, por meio do <span class="tag tag-purple">CTLA-4</span>, captura o segundo co-estimulador, impedindo a ativação do linfócito T — que permanece anérgico.</p>
+      </div>
+      <div class="card" style="--stripe: var(--accent-r);">
+        <h3>3. Eliminação</h3>
+        <p>Apoptose da célula autorreativa. Eliminação direta do linfócito T que escapou dos controles anteriores.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ LINFÓCITO B ═══════════════ -->
+  <section class="chapter" id="linfB">
+    <p class="chapter-label">Capítulo 04</p>
+    <h2 class="chapter-title" style="color: var(--accent-b);">Tolerância do Linfócito B</h2>
+    <div class="divider"></div>
+
+    <div class="cell-hero">
+      <div class="cell-icon">🔮</div>
+      <div class="cell-content">
+        <h2 style="color: var(--accent-b);">Tolerância Central do Linfócito B (Medula Óssea)</h2>
+        <p style="margin-bottom:0.8rem;">Quando o linfócito B reconhece um <span class="hl">antígeno próprio</span> durante seu desenvolvimento na medula, ele tem duas opções:</p>
+        <div class="grid-2" style="margin-top:0.5rem;">
+          <div class="card" style="--stripe: var(--accent-y); padding:1rem;">
+            <h3 style="font-size:0.9rem;">Opção 1</h3>
+            <p><span class="hl">Mudança de receptor</span> — o linfócito troca seu receptor para não reconhecer mais o antígeno próprio.</p>
+          </div>
+          <div class="card" style="--stripe: var(--accent-r); padding:1rem;">
+            <h3 style="font-size:0.9rem; color:var(--accent-r);">Opção 2</h3>
+            <p><span class="hl">Apoptose</span> — eliminação da célula autorreativa.</p>
+          </div>
+        </div>
+        <div class="alert" style="margin-top:1rem;">
+          <strong>💡 Regra especial:</strong> Se o linfócito B reconhecer um <span class="hl">antígeno fraco</span>, ele permanece <span class="hl">anérgico</span> (inativo) em vez de sofrer apoptose ou trocar o receptor.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DEFESAS ═══════════════ -->
+  <section class="chapter" id="defesas">
+    <p class="chapter-label">Capítulo 05 — Cap. 16</p>
+    <h2 class="chapter-title" style="color: var(--accent-g);">Defesas Contra Invasores</h2>
+    <div class="divider"></div>
+
+    <!-- Bactérias extracelulares -->
+    <h3 style="font-family:'Syne',sans-serif; font-size:1.15rem; margin-bottom:1rem; color: var(--accent-g);">🦠 Bactérias Extracelulares</h3>
+    <div class="grid-2">
+      <div class="card" style="--stripe: var(--accent-g);">
+        <h3>Sistema Inato</h3>
+        <ul>
+          <li>Ativação do <span class="hl">sistema complemento</span></li>
+          <li>Ativação da <span class="hl">fagocitose</span></li>
+        </ul>
+      </div>
+      <div class="card" style="--stripe: var(--accent-t);">
+        <h3>Sistema Adaptativo</h3>
+        <p>Ação por meio de anticorpos:</p>
+        <ul>
+          <li><span class="tag tag-blue">IgG</span></li>
+          <li><span class="tag tag-blue">IgM</span></li>
+          <li><span class="tag tag-blue">IgA</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 style="margin:1.5rem 0 0.7rem; color: var(--accent-r); font-family:'Syne',sans-serif;">⚠️ Mecanismos das Bactérias para Causar Dano:</h4>
+    <div class="grid-3">
+      <div class="card" style="--stripe: var(--accent-r); padding:1rem;">
+        <h3>Superantígenos</h3>
+        <p>Antígenos que estimulam muitas respostas imunológicas simultaneamente, causando tempestade de citocinas.</p>
+      </div>
+      <div class="card" style="--stripe: var(--accent-r); padding:1rem;">
+        <h3>Cápsulas</h3>
+        <p>Conferem <span class="hl">resistência à fagocitose</span>.</p>
+      </div>
+      <div class="card" style="--stripe: var(--accent-o); padding:1rem;">
+        <h3>Ácido Siálico</h3>
+        <p>Confere <span class="hl">resistência ao sistema complemento</span>.</p>
+      </div>
+      <div class="card" style="--stripe: var(--accent-y); padding:1rem;">
+        <h3>Variação de Antígenos</h3>
+        <p>Impede que o corpo produza anticorpos eficazes (o alvo fica mudando).</p>
+      </div>
+    </div>
+
+    <!-- Bactérias intracelulares -->
+    <h3 style="font-family:'Syne',sans-serif; font-size:1.15rem; margin:2rem 0 1rem; color: var(--accent-t);">🔬 Bactérias Intracelulares</h3>
+    <div class="grid-2">
+      <div class="card" style="--stripe: var(--accent-g);">
+        <h3>Sistema Inato</h3>
+        <ul>
+          <li><span class="hl">Fagócitos</span></li>
+          <li>Células <span class="hl">NK (Natural Killer)</span></li>
+        </ul>
+      </div>
+      <div class="card" style="--stripe: var(--accent-t);">
+        <h3>Sistema Adaptativo</h3>
+        <ul>
+          <li><span class="hl">Linfócito TCD8+</span></li>
+          <li><span class="tag tag-blue">ADCC</span> — Citotoxicidade Dependente de Anticorpos: estimula resposta do NK, marcando células alteradas para eliminação</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Vírus -->
+    <h3 style="font-family:'Syne',sans-serif; font-size:1.15rem; margin:2rem 0 1rem; color: var(--accent-b);">🦠 Vírus</h3>
+    <div class="grid-2">
+      <div class="card" style="--stripe: var(--accent-g);">
+        <h3>Sistema Inato</h3>
+        <p>Células <span class="hl">NK (Natural Killer)</span></p>
+      </div>
+      <div class="card" style="--stripe: var(--accent-b);">
+        <h3>Sistema Adaptativo</h3>
+        <ul>
+          <li><span class="hl">Anticorpos</span></li>
+          <li><span class="hl">Linfócito TCD8+</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Parasitas -->
+    <h3 style="font-family:'Syne',sans-serif; font-size:1.15rem; margin:2rem 0 1rem; color: var(--accent-y);">🪱 Parasitas</h3>
+    <div class="grid-2">
+      <div class="card" style="--stripe: var(--th1);">
+        <h3>TH1 → Protozoários</h3>
+        <p>Para parasitas que apresentam <span class="hl">mecanismo intracelular</span> (como protozoários).</p>
+      </div>
+      <div class="card" style="--stripe: var(--th2);">
+        <h3>TH2 → Helmintos</h3>
+        <p>Para helmintos — leva à <span class="hl">resposta dos eosinófilos</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TRANSPLANTES ═══════════════ -->
+  <section class="chapter" id="transplantes">
+    <p class="chapter-label">Capítulo 06 — Cap. 17</p>
+    <h2 class="chapter-title" style="color: var(--accent-r);">Transplantes</h2>
+    <div class="divider"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Definição</th>
+            <th>Rejeição?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">Autólogo</span></td>
+            <td>Do próprio indivíduo para si mesmo</td>
+            <td style="color: var(--accent-g);">❌ Sem rejeição</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">Singênico</span></td>
+            <td>Entre indivíduos com a mesma carga genética (ex: gêmeos idênticos)</td>
+            <td style="color: var(--accent-g);">❌ Sem rejeição</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-orange">Alogênico</span></td>
+            <td>Entre indivíduos da mesma espécie, com carga genética diferente</td>
+            <td style="color: var(--accent-o);">⚠️ Tem rejeição</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-red">Xenogênico</span></td>
+            <td>Entre indivíduos de espécies diferentes (ex: porcos para humanos)</td>
+            <td style="color: var(--accent-r);">🚨 Muita rejeição</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif; font-size:1.15rem; margin:2rem 0 1rem; color: var(--accent-r);">Tipos de Rejeição</h3>
+    <div class="grid-3">
+      <div class="card" style="--stripe: var(--accent-r);">
+        <h3>Hiperaguda</h3>
+        <p>Ocorre de forma <span class="hl">imediata</span>, logo após o transplante.</p>
+      </div>
+      <div class="card" style="--stripe: var(--accent-o);">
+        <h3>Aguda</h3>
+        <p>Ocorre em um espaço <span class="hl">menor de 6 meses</span> após o transplante.</p>
+      </div>
+      <div class="card" style="--stripe: var(--accent-y);">
+        <h3>Crônica</h3>
+        <p>Ocorre em um espaço <span class="hl">maior que 6 meses</span> após o transplante.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DEFINIÇÕES ═══════════════ -->
+  <section class="chapter" id="definicoes">
+    <p class="chapter-label">Capítulo 07</p>
+    <h2 class="chapter-title" style="color: var(--accent-y);">Definições Importantes</h2>
+    <div class="divider"></div>
+
+    <div class="defs">
+      <div class="def">
+        <span class="def-term">Antígeno</span>
+        <span class="def-desc">Substância que induz a produção de anticorpos.</span>
+      </div>
+      <div class="def">
+        <span class="def-term">Alérgeno</span>
+        <span class="def-desc">Substância que induz alergia.</span>
+      </div>
+      <div class="def">
+        <span class="def-term">Tolerógeno</span>
+        <span class="def-desc">Substância que induz tolerância imunológica — o não agir do sistema imunológico.</span>
+      </div>
+      <div class="def">
+        <span class="def-term">Aloantígenos</span>
+        <span class="def-desc">Antígenos presentes em transplantes alogênicos.</span>
+      </div>
+      <div class="def">
+        <span class="def-term">Xenoantígenos</span>
+        <span class="def-desc">Antígenos presentes em transplantes xenogênicos.</span>
+      </div>
+      <div class="def">
+        <span class="def-term">Autoantígeno</span>
+        <span class="def-desc">Antígenos envolvidos em doenças autoimunes (o sistema ataca antígenos do próprio organismo).</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TECIDOS ═══════════════ -->
+  <section class="chapter" id="tecidos">
+    <p class="chapter-label">Capítulo 08</p>
+    <h2 class="chapter-title" style="color: var(--accent-g);">Tecidos e Suas Defesas Imunológicas</h2>
+    <div class="divider"></div>
+
+    <div class="grid-3">
+      <!-- INTESTINO -->
+      <div class="card" style="--stripe: var(--accent-g); grid-column: span 1;">
+        <h3>🦠 Intestino</h3>
+        <p style="margin-bottom:0.5rem;">Maior microbiota do corpo e região com <span class="hl">maior concentração de células de defesa</span>.</p>
+        <p style="font-weight:600; color:var(--text); font-size:0.85rem; margin:0.5rem 0 0.3rem;">Desafios:</p>
+        <ul>
+          <li><span class="hl">Tolerância a antígenos alimentares</span> — sem ela, desenvolve-se Síndrome do Intestino Irritado (ex: celíacos intolerantes ao glúten)</li>
+          <li><span class="hl">Tolerância com microbiota</span> — macrófagos intestinais secretam muito <span class="tag tag-green">IL-10</span> para evitar recrutamento de células de defesa</li>
+        </ul>
+        <p style="font-weight:600; color:var(--text); font-size:0.85rem; margin:0.7rem 0 0.3rem;">Células especializadas:</p>
+        <ul>
+          <li><span class="hl">Placas de Peyer</span> — capturam antígenos</li>
+          <li><span class="hl">Células de Paneth</span> — liberam defensinas</li>
+          <li><span class="hl">Células M</span> — capturam antígenos</li>
+          <li><span class="hl">Células caliciformes</span> — produzem muco</li>
+        </ul>
+        <div class="alert alert-green" style="margin-top:0.8rem; padding:0.7rem 1rem;">
+          <strong>Anticorpo predominante:</strong> IgA<br>
+          <strong>Regra:</strong> inflamação é evitada ao máximo!
+        </div>
+      </div>
+
+      <!-- SISTEMA RESPIRATÓRIO -->
+      <div class="card" style="--stripe: var(--accent-t);">
+        <h3>💨 Sistema Respiratório</h3>
+        <ul>
+          <li>Concentração de <span class="tag tag-blue">IgA</span> para proteção das mucosas</li>
+          <li><span class="hl">Epitélio ciliado</span> — barreira física</li>
+          <li><span class="hl">Células caliciformes</span> — produzem muco que captura partículas do ar</li>
+        </ul>
+      </div>
+
+      <!-- SISTEMA CUTÂNEO -->
+      <div class="card" style="--stripe: var(--accent-y);">
+        <h3>🛡️ Sistema Cutâneo (Pele)</h3>
+        <ul>
+          <li>Grande área de superfície</li>
+          <li><span class="hl">Células de Langerhans</span> — reconhecimento, separação e apresentação de antígenos</li>
+          <li><span class="hl">Epitélio escamoso queratinizado</span> — queratinócitos sofrem morte programada, conferindo impermeabilização</li>
+        </ul>
+        <div class="alert" style="margin-top:0.8rem; padding:0.7rem 1rem;">
+          <strong>Regra:</strong> na pele, inflamação é um processo <u>necessário</u>!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PRIVILÉGIO IMUNITÁRIO ═══════════════ -->
+  <section class="chapter" id="privilegio">
+    <p class="chapter-label">Capítulo 09</p>
+    <h2 class="chapter-title" style="color: var(--accent-b);">Privilégio Imunitário</h2>
+    <div class="divider"></div>
+
+    <div class="alert alert-blue">
+      <strong>Conceito:</strong> Regiões relacionadas com <span style="color:var(--text);">sobrevivência e reprodução</span> do indivíduo possuem barreiras especiais que protegem tecidos críticos do ataque imunológico.
+    </div>
+
+    <div class="grid-2" style="margin-top:1.5rem;">
+      <div class="card" style="--stripe: var(--accent-t);">
+        <h3>👁️ Barreira Hemato-Ocular</h3>
+        <ul>
+          <li>Natureza <span class="hl">avascular das córneas</span></li>
+          <li><span class="hl">Ausência de linfáticos</span></li>
+          <li>Proteção pelo <span class="hl">humor aquoso</span> rico em neuropeptídeos e indolamina — ação antimicrobiana</li>
+          <li>Secreção de <span class="tag tag-blue">PD-L1</span></li>
+        </ul>
+      </div>
+      <div class="card" style="--stripe: var(--accent-b);">
+        <h3>🧠 Barreira Hemato-Encefálica</h3>
+        <ul>
+          <li>Hermeticamente fechada</li>
+          <li><span class="hl">Não tem privilégio estrito</span> — em exceções, a barreira abre para passar células de defesa</li>
+          <li>Defesa feita pelas <span class="hl">células Micróglia</span> — realizam defesa, reparo sináptico (poda sináptica) e plasticidade</li>
+        </ul>
+      </div>
+      <div class="card" style="--stripe: var(--accent-y);">
+        <h3>🧪 Barreira Hemato-Testicular</h3>
+        <ul>
+          <li>Ação da molécula <span class="tag tag-yellow">TGF-β</span></li>
+          <li>Forte ação da <span class="hl">testosterona</span> — hormônio com potente ação anti-inflamatória</li>
+        </ul>
+      </div>
+      <div class="card" style="--stripe: var(--th2);">
+        <h3>🤰 Barreira Hemato-Placentária</h3>
+        <ul>
+          <li>Rica em <span class="tag tag-pink">PD-L1</span> para evitar passagem de células de defesa que possam atacar o feto</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ HIPERSENSIBILIDADES ═══════════════ -->
+  <section class="chapter" id="hipersens">
+    <p class="chapter-label">Capítulo 10</p>
+    <h2 class="chapter-title" style="color: var(--accent-o);">Hipersensibilidades</h2>
+    <div class="divider"></div>
+
+    <div class="alert">
+      <strong>Conceito central:</strong> Existem 4 classes de hipersensibilidade. O que muda entre elas é o <span style="color:var(--text);">mecanismo imunológico</span> e o <span style="color:var(--text);">tempo de resposta</span> de cada uma.
+    </div>
+
+    <!-- TIPO I -->
+    <div class="hs-card" style="--hs-color: var(--th2); margin-top:1.5rem;">
+      <h3>Hipersensibilidade Tipo I</h3>
+      <div class="hs-badge">Imediata / Alérgica • Tempo: minutos</div>
+      <p><strong style="color:var(--text);">Mecanismo de sensibilização (1º contato):</strong></p>
+      <ol style="color:#94a3b8; font-size:0.87rem; padding-left:1.4rem; margin:0.5rem 0 1rem;">
+        <li>Ativação do <span class="hl">LTH2</span> que secreta <span class="tag tag-pink">IL-4</span> e <span class="tag tag-pink">IL-13</span></li>
+        <li>Essas ILs estimulam o linfócito B a produzir anticorpos <span class="tag tag-pink">IgE</span></li>
+        <li>O IgE se liga aos <span class="hl">mastócitos</span> → mastócitos ficam sensibilizados</li>
+      </ol>
+      <p><strong style="color:var(--text);">2º contato (exposição ao alérgeno):</strong></p>
+      <ol style="color:#94a3b8; font-size:0.87rem; padding-left:1.4rem; margin:0.5rem 0 1rem;">
+        <li>O alérgeno se conecta ao mastócito sensibilizado</li>
+        <li>Desencadeia a <span class="hl">desgranulação do mastócito</span></li>
+        <li>Liberação de: <span class="tag tag-pink">Histamina</span> + proteases + leucotrienos + prostaglandinas</li>
+        <li>Histamina → vasodilatação, ↑ permeabilidade vascular, broncoespasmo, ↑ produção de muco</li>
+      </ol>
+      <div class="grid-2" style="margin-top:1rem;">
+        <div class="card" style="--stripe: var(--th2); padding:1rem;">
+          <h3 style="font-size:0.9rem;">Fase Imediata</h3>
+          <p>Reação histamínica (minutos) — choque anafilático (reação histamínica completa quando mastócitos estão todos sensibilizados).</p>
+        </div>
+        <div class="card" style="--stripe: var(--accent-o); padding:1rem;">
+          <h3 style="font-size:0.9rem; color:var(--accent-o);">Fase Tardia</h3>
+          <p>Ocorre entre 2–5h ou até 24h depois, <strong>sem nova exposição ao alérgeno</strong>. Liberação de <span class="tag tag-pink">IL-4</span> e <span class="tag tag-pink">IL-5</span> → recrutamento massivo de neutrófilos, eosinófilos e macrófagos → destruição do epitélio respiratório → <span class="hl">choque anafilactoide</span> (NÃO histamínico, mas clinicamente idêntico ao anafilático).</p>
+        </div>
+      </div>
+      <div class="alert" style="margin-top:1rem;">
+        <strong>💊 Tratamento (ambas as fases):</strong> Adrenalina/epinefrina + anti-histamínico + corticoide (para evitar fase tardia/choque anafilactoide).
+      </div>
+    </div>
+
+    <!-- TIPO II -->
+    <div class="hs-card" style="--hs-color: var(--accent-t);">
+      <h3>Hipersensibilidade Tipo II</h3>
+      <div class="hs-badge">Citotóxica / Anticorpos • Específica e Localizada</div>
+      <p>Anticorpos <span class="tag tag-blue">IgM</span> e <span class="tag tag-blue">IgG</span> se ligam <strong>diretamente</strong> a antígenos presentes na <span class="hl">superfície celular</span> ou na <span class="hl">matriz extracelular</span>.</p>
+      <ul style="margin-top:0.7rem;">
+        <li>Induz <span class="hl">opsonização</span> → fagocitose das próprias células</li>
+        <li>Pode induzir o <span class="hl">sistema complemento</span> a atacar células próprias → inflamação</li>
+        <li>Pode causar <span class="hl">disfunção celular</span> — a célula trabalha de forma anômala</li>
+      </ul>
+      <p style="margin-top:0.8rem;"><strong style="color:var(--text);">Exemplos clínicos:</strong></p>
+      <div class="grid-3" style="margin-top:0.5rem;">
+        <div class="card" style="--stripe: var(--accent-t); padding:1rem;">
+          <h3 style="font-size:0.85rem;">Hipertireoidismo</h3>
+          <p>Anticorpo liga-se à célula da tireoide → estimula liberação excessiva de hormônios.</p>
+        </div>
+        <div class="card" style="--stripe: var(--accent-t); padding:1rem;">
+          <h3 style="font-size:0.85rem;">Miastenia Gravis</h3>
+          <p>Anticorpo liga-se e <strong>bloqueia</strong> receptores de acetilcolina na placa motora → paralisia flácida.</p>
+        </div>
+        <div class="card" style="--stripe: var(--accent-t); padding:1rem;">
+          <h3 style="font-size:0.85rem;">Eritroblastose Fetal</h3>
+          <p>Mãe Rh⁻ sensibilizada produz anti-Rh. Bebê é Rh⁺ → anticorpos atacam a criança.</p>
+        </div>
+      </div>
+      <div class="alert alert-blue" style="margin-top:0.8rem;">
+        <strong>🔑 Diferença chave:</strong> Na Tipo II o antígeno é <span style="color:var(--text);">fixo</span> — há um local específico de ação. Perfil clínico muito específico. Ex: complicação com febre reumática.
+      </div>
+    </div>
+
+    <!-- TIPO III -->
+    <div class="hs-card" style="--hs-color: var(--accent-y);">
+      <h3>Hipersensibilidade Tipo III</h3>
+      <div class="hs-badge">Imunocomplexos • Pode ser Sistêmica</div>
+      <p>Formação de <span class="hl">complexos imunes</span> (antígeno + anticorpo: <span class="tag tag-yellow">IgM</span> ou <span class="tag tag-yellow">IgG</span>). Esses complexos circulam e se depositam principalmente em tecidos com alta pressão de circulação:</p>
+      <ul style="margin-top:0.5rem;">
+        <li><span class="hl">Glomérulos renais</span></li>
+        <li><span class="hl">Sinóvia das articulações</span></li>
+      </ul>
+      <p style="margin-top:0.7rem;">Complexos depositados → ativação do <span class="hl">sistema complemento</span> → reação neutrofílica local → o neutrófilo tenta fagocitar o complexo → inflamação e dano tecidual.</p>
+      <p style="margin-top:0.7rem;">Geralmente acontece durante <span class="hl">infecções crônicas</span> ou infecções muito intensas.</p>
+      <div class="alert" style="margin-top:0.8rem;">
+        <strong>🔑 Diferença chave vs. Tipo II:</strong> Na Tipo II o antígeno é fixo e localizado. Na Tipo III o complexo imune <strong>circula</strong> e pode se depositar em qualquer lugar → pode ser <span style="color:var(--text);">sistêmica</span>.
+      </div>
+    </div>
+
+    <!-- TIPO IV -->
+    <div class="hs-card" style="--hs-color: var(--treg);">
+      <h3>Hipersensibilidade Tipo IV</h3>
+      <div class="hs-badge">Tardia • Não envolve anticorpos • 48–72h</div>
+      <p>Não envolve anticorpos. Ocorre por mecanismos do <span class="hl">linfócito T</span> que se diferencia em:</p>
+      <ul style="margin:0.5rem 0;">
+        <li><span class="tag tag-blue">TH1</span></li>
+        <li><span class="tag tag-lime">TH17</span></li>
+        <li><span class="tag tag-blue">LTCD8+</span></li>
+      </ul>
+      <p>O nome "tardia" vem do fato de a reação ocorrer <strong>48 a 72 horas</strong> após o contato.</p>
+      <p style="margin-top:0.7rem;"><strong style="color:var(--text);">Exemplos:</strong></p>
+      <ul>
+        <li><span class="hl">Dermatite de contato</span> com plantas de urtiga — no momento do contato nada acontece; somente no dia seguinte aparecem os sintomas</li>
+        <li><span class="hl">Transplantes</span> — também são classificados como um exemplo de hipersensibilidade tardia</li>
+      </ul>
+    </div>
+
+    <!-- TABELA RESUMO HIPERSENSIBILIDADES -->
+    <h3 style="font-family:'Syne',sans-serif; font-size:1.1rem; margin:2.5rem 0 1rem; color: var(--accent-o);">Tabela Resumo — As 4 Hipersensibilidades</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Nome</th>
+            <th>Mecanismo</th>
+            <th>Tempo</th>
+            <th>Exemplos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-pink">I</span></td>
+            <td>Imediata / Alérgica</td>
+            <td>IgE + mastócitos → histamina</td>
+            <td>Minutos (fase tardia: 2–24h)</td>
+            <td>Anafilaxia, asma, rinite alérgica</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">II</span></td>
+            <td>Citotóxica / Anticorpos</td>
+            <td>IgG ou IgM em antígeno fixo</td>
+            <td>Horas</td>
+            <td>Miastenia gravis, eritroblastose fetal, hipertireoidismo</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-yellow">III</span></td>
+            <td>Imunocomplexos</td>
+            <td>IgG ou IgM → complexos circulantes</td>
+            <td>Horas–dias</td>
+            <td>Infecções crônicas, glomerulonefrite</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-teal">IV</span></td>
+            <td>Tardia</td>
+            <td>Linfócito T (sem anticorpos)</td>
+            <td>48–72 horas</td>
+            <td>Dermatite de contato, transplantes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p style="font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:var(--text); margin-bottom:0.5rem;">Imunologia — Resumo Completo</p>
+  <p>Conteúdo organizado a partir de notas de estudo.</p>
+</footer>
+
+</body>
+</html>
